@@ -1,0 +1,18 @@
+#gitignore file for Python projects
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+
+*.db-journal
+*.db-wal
+*.db-shm
+
+bin/
+obj/
