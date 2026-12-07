@@ -1,188 +1,305 @@
-"""Hot Boyz Dealership Management System — GUI only."""
+# Hot Boyz Dealership Inventory Management System - GUI Only
 import tkinter as tk
 from tkinter import ttk
 
-# 1. Main application window
-root = tk.Tk()
-root.title("Hot Boyz Dealership Management System")
-root.geometry("1000x780")
-root.minsize(760, 690)
-
-# 2. Theme colors and fonts
-BACKGROUND = "#111510"
-PANEL = "#1E261B"
-FIELD = "#293027"
-GREEN = "#B9FA60"
-ORANGE = "#FFA477"
-WHITE = "#F1F3F0"
-MUTED = "#B9C1B7"
-FONT = ("Segoe UI", 11)
-root.configure(bg=BACKGROUND)
-
-# Tkinter variables connect the form controls to the interface.
-model_var = tk.StringVar()
-year_var = tk.StringVar()
-condition_var = tk.StringVar()
-voice_var = tk.BooleanVar(value=False)
-status_var = tk.StringVar(value="Ready")
-vehicle_count_var = tk.StringVar(value="--")
-
-# 3. Placeholder callbacks — no application or database logic.
-def display_vehicles():
-    # TODO: Group members implement the display operation.
-    status_var.set("Display Vehicles selected — not implemented")
+# Colors
+BACKGROUND = "#101410"
+PANEL = "#1B231B"
+GREEN = "#A4FF3C"
+WHITE = "#F4F6F2"
+ORANGE = "#FF9C25"
 
 
-def add_vehicle():
-    # TODO: Group members implement the add operation.
-    status_var.set("Add Vehicle selected — not implemented")
+# Display a status message
+def show_status(message):
+    status_label.config(text=message)
 
 
-def update_vehicle():
-    # TODO: Group members implement the update operation.
-    status_var.set("Update Vehicle selected — not implemented")
+# Placeholder callbacks for the main application
+# Replace these with the group's application functions.
+def add_car():
+    show_status("Connect this button to the add_car function.")
 
 
-def delete_vehicle():
-    # TODO: Group members implement the delete operation.
-    status_var.set("Delete Vehicle selected — not implemented")
+def update_car():
+    show_status("Connect this button to the update_car function.")
+
+
+def delete_car():
+    show_status("Connect this button to the delete_car function.")
+
+
+def refresh_cars():
+    show_status("Connect this button to the refresh_cars function.")
 
 
 def clear_fields():
-    # TODO: Group members implement the clear operation.
-    status_var.set("Clear Fields selected — not implemented")
+    show_status("Connect this button to the clear_fields function.")
 
 
-# 4. Reusable widget styling
-style = ttk.Style(root)
+def select_car(event):
+    pass
+
+
+# Close the GUI preview
+def exit_program():
+    window.destroy()
+
+
+# Create the main window
+window = tk.Tk()
+window.title("Hot Boyz Dealership")
+window.geometry("1000x740")
+window.minsize(760, 580)
+window.configure(bg=BACKGROUND)
+
+window.protocol("WM_DELETE_WINDOW", exit_program)
+
+
+# Configure ttk styles
+style = ttk.Style()
 style.theme_use("clam")
-style.configure("Dealership.TCombobox", fieldbackground=FIELD,
-                background=FIELD, foreground=WHITE, arrowcolor=GREEN,
-                bordercolor=FIELD, padding=7, font=FONT)
-style.map("Dealership.TCombobox", fieldbackground=[("readonly", FIELD)],
-          foreground=[("readonly", WHITE)],
-          selectbackground=[("readonly", FIELD)],
-          selectforeground=[("readonly", WHITE)])
-root.option_add("*TCombobox*Listbox.background", FIELD)
-root.option_add("*TCombobox*Listbox.foreground", WHITE)
-root.option_add("*TCombobox*Listbox.selectBackground", GREEN)
-root.option_add("*TCombobox*Listbox.selectForeground", BACKGROUND)
-style.configure("Treeview", background=PANEL, fieldbackground=PANEL,
-                foreground=WHITE, rowheight=30, font=FONT, borderwidth=0)
-style.configure("Treeview.Heading", background=FIELD, foreground=GREEN,
-                font=("Segoe UI", 11, "bold"), padding=8)
-style.map("Treeview", background=[("selected", "#405633")],
-          foreground=[("selected", WHITE)])
-style.map("Treeview.Heading", background=[("active", FIELD)])
 
-# Helper functions keep labels and buttons visually consistent.
-def make_label(parent, text, color=WHITE, size=11, bold=False, bg=BACKGROUND):
-    return tk.Label(parent, text=text, bg=bg, fg=color,
-                    font=("Segoe UI", size, "bold" if bold else "normal"))
+style.configure(
+    "Treeview",
+    background=PANEL,
+    foreground=WHITE,
+    fieldbackground=PANEL,
+    rowheight=30,
+    font=("Arial", 10)
+)
 
+style.configure(
+    "Treeview.Heading",
+    background="#303A30",
+    foreground=GREEN,
+    font=("Arial", 10, "bold")
+)
 
-def make_button(parent, text, command, bg=FIELD, fg=WHITE):
-    return tk.Button(parent, text=text, command=command, bg=bg, fg=fg,
-                     activebackground=bg, activeforeground=fg,
-                     font=("Segoe UI", 11, "bold"), relief="flat",
-                     borderwidth=0, pady=10, padx=12, cursor="hand2",
-                     highlightthickness=0)
+style.map(
+    "Treeview",
+    background=[("selected", "#45652A")],
+    foreground=[("selected", WHITE)]
+)
 
 
-# 5. Main layout — the inventory expands when the window is resized.
-main = tk.Frame(root, bg=BACKGROUND)
-main.pack(fill="both", expand=True, padx=24, pady=18)
+# Header
+header_frame = tk.Frame(window, bg=BACKGROUND)
+header_frame.pack(fill="x", padx=25, pady=(20, 10))
 
-# Header and dealership branding.
-make_label(main, "HOT BOYZ", GREEN, 25, True).pack(anchor="w")
-make_label(main, "DEALERSHIP MANAGEMENT SYSTEM", WHITE, 12, True).pack(anchor="w")
-tk.Frame(main, bg="#394632", height=1).pack(fill="x", pady=12)
+title_label = tk.Label(
+    header_frame,
+    text="HOT BOYZ DEALERSHIP",
+    font=("Arial", 23, "bold"),
+    fg=GREEN,
+    bg=BACKGROUND
+)
+title_label.pack(anchor="w")
 
-# Dashboard cards. The count is a placeholder, not a calculated value.
-dashboard = tk.Frame(main, bg=BACKGROUND)
-dashboard.pack(fill="x", pady=(0, 12))
-dashboard.columnconfigure(0, weight=1, uniform="cards")
-dashboard.columnconfigure(1, weight=1, uniform="cards")
-count_card = tk.Frame(dashboard, bg=PANEL, padx=15, pady=10)
-count_card.grid(row=0, column=0, sticky="nsew", padx=(0, 6))
-make_label(count_card, "Available vehicles", MUTED, bg=PANEL).pack(anchor="w")
-tk.Label(count_card, textvariable=vehicle_count_var, bg=PANEL, fg=GREEN,
-         font=("Segoe UI", 23, "bold")).pack(anchor="w")
-storage_card = tk.Frame(dashboard, bg=PANEL, padx=15, pady=10)
-storage_card.grid(row=0, column=1, sticky="nsew", padx=(6, 0))
-make_label(storage_card, "Application status", MUTED, bg=PANEL).pack(anchor="w")
-make_label(storage_card, "GUI Prototype", ORANGE, 20, True, PANEL).pack(anchor="w")
+subtitle_label = tk.Label(
+    header_frame,
+    text="Vehicle Inventory Management System",
+    font=("Arial", 11),
+    fg=WHITE,
+    bg=BACKGROUND
+)
+subtitle_label.pack(anchor="w")
 
-# 6. Vehicle information form
-form = tk.Frame(main, bg=PANEL, padx=16, pady=12)
-form.pack(fill="x", pady=(0, 12))
-form.columnconfigure(0, weight=1, uniform="form")
-form.columnconfigure(1, weight=1, uniform="form")
-make_label(form, "Vehicle Information", GREEN, 15, True, PANEL).grid(
-    row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
-make_label(form, "Car Model", bg=PANEL).grid(row=1, column=0, sticky="w")
-model_entry = tk.Entry(form, textvariable=model_var, bg=FIELD, fg=WHITE,
-                       insertbackground=WHITE, relief="flat", font=FONT)
-model_entry.grid(row=2, column=0, columnspan=2, sticky="ew", ipady=8, pady=(4, 8))
-make_label(form, "Year", bg=PANEL).grid(row=3, column=0, sticky="w")
-make_label(form, "Condition", bg=PANEL).grid(row=3, column=1, sticky="w", padx=(6, 0))
-year_entry = tk.Entry(form, textvariable=year_var, bg=FIELD, fg=WHITE,
-                      insertbackground=WHITE, relief="flat", font=FONT)
-year_entry.grid(row=4, column=0, sticky="ew", ipady=8, padx=(0, 6), pady=(4, 10))
-# A read-only dropdown keeps condition choices consistent.
-condition_box = ttk.Combobox(form, textvariable=condition_var,
-                             values=("New", "Excellent", "Good", "Fair", "Poor"),
-                             state="readonly", style="Dealership.TCombobox", font=FONT)
-condition_box.grid(row=4, column=1, sticky="ew", padx=(6, 0), pady=(4, 10))
 
-# 7. Operation buttons connect to placeholder callbacks above.
-make_button(form, "+ Add Vehicle", add_vehicle, GREEN, BACKGROUND).grid(
-    row=5, column=0, sticky="ew", padx=(0, 6), pady=(0, 6))
-make_button(form, "Update Vehicle", update_vehicle).grid(
-    row=5, column=1, sticky="ew", padx=(6, 0), pady=(0, 6))
-make_button(form, "Delete Vehicle", delete_vehicle, "#402A22", ORANGE).grid(
-    row=6, column=0, sticky="ew", padx=(0, 6))
-make_button(form, "Clear Fields", clear_fields).grid(
-    row=6, column=1, sticky="ew", padx=(6, 0))
+# Vehicle input section
+input_frame = tk.LabelFrame(
+    window,
+    text="Vehicle Information",
+    font=("Arial", 11, "bold"),
+    fg=GREEN,
+    bg=PANEL,
+    padx=15,
+    pady=10
+)
+input_frame.pack(fill="x", padx=25, pady=10)
 
-# 8. Inventory header and table
-inventory_header = tk.Frame(main, bg=BACKGROUND)
-inventory_header.pack(fill="x", pady=(0, 6))
-make_label(inventory_header, "Vehicle Inventory", WHITE, 15, True).pack(side="left")
-make_button(inventory_header, "Display Vehicles / Refresh", display_vehicles,
-            FIELD, GREEN).pack(side="right")
+input_frame.columnconfigure(1, weight=1)
 
-# The footer is packed before the expandable table to keep it visible.
-footer = tk.Frame(main, bg=BACKGROUND)
-footer.pack(side="bottom", fill="x", pady=(10, 0))
-tk.Label(footer, textvariable=status_var, bg=BACKGROUND, fg=GREEN,
-         font=FONT, anchor="w").pack(side="left", fill="x", expand=True)
-make_button(footer, "Exit", root.destroy).pack(side="right")
-# This checkbox stores a preference only; no audio functionality is implemented.
-tk.Checkbutton(footer, text="Voice feedback", variable=voice_var,
-               bg=BACKGROUND, fg=WHITE, selectcolor=FIELD,
-               activebackground=BACKGROUND, activeforeground=WHITE,
-               font=FONT, highlightthickness=0).pack(side="right", padx=10)
+tk.Label(
+    input_frame,
+    text="Car Model:",
+    bg=PANEL,
+    fg=WHITE
+).grid(row=0, column=0, padx=10, pady=6, sticky="w")
 
-table_frame = tk.Frame(main, bg=PANEL)
-table_frame.pack(fill="both", expand=True)
-columns = ("id", "model", "year", "condition")
-vehicle_tree = ttk.Treeview(table_frame, columns=columns, show="headings",
-                            selectmode="browse", height=5)
-vehicle_tree.heading("id", text="Vehicle ID")
-vehicle_tree.heading("model", text="Model")
-vehicle_tree.heading("year", text="Year")
-vehicle_tree.heading("condition", text="Condition")
-vehicle_tree.column("id", width=100, minwidth=85, anchor="center", stretch=False)
-vehicle_tree.column("model", width=300, minwidth=140, anchor="w")
-vehicle_tree.column("year", width=100, minwidth=65, anchor="center", stretch=False)
-vehicle_tree.column("condition", width=160, minwidth=100, anchor="w")
-scrollbar = ttk.Scrollbar(table_frame, orient="vertical", command=vehicle_tree.yview)
-vehicle_tree.configure(yscrollcommand=scrollbar.set)
+model_entry = ttk.Entry(
+    input_frame,
+    font=("Arial", 11)
+)
+model_entry.grid(
+    row=0, column=1, padx=10, pady=6, sticky="ew"
+)
+
+tk.Label(
+    input_frame,
+    text="Year:",
+    bg=PANEL,
+    fg=WHITE
+).grid(row=1, column=0, padx=10, pady=6, sticky="w")
+
+year_entry = ttk.Entry(
+    input_frame,
+    font=("Arial", 11)
+)
+year_entry.grid(
+    row=1, column=1, padx=10, pady=6, sticky="ew"
+)
+
+tk.Label(
+    input_frame,
+    text="Condition:",
+    bg=PANEL,
+    fg=WHITE
+).grid(row=2, column=0, padx=10, pady=6, sticky="w")
+
+condition_entry = ttk.Combobox(
+    input_frame,
+    values=["New", "Excellent", "Good", "Fair", "Poor"],
+    font=("Arial", 11),
+    state="readonly"
+)
+condition_entry.grid(
+    row=2, column=1, padx=10, pady=6, sticky="ew"
+)
+
+
+# Button section
+button_frame = tk.Frame(window, bg=BACKGROUND)
+button_frame.pack(fill="x", padx=25, pady=5)
+
+
+def create_button(text, command, color="#303A30",
+                  text_color=WHITE):
+
+    button = tk.Button(
+        button_frame,
+        text=text,
+        command=command,
+        bg=color,
+        fg=text_color,
+        font=("Arial", 10, "bold"),
+        relief="flat",
+        cursor="hand2",
+        padx=10,
+        pady=8
+    )
+
+    button.pack(
+        side="left",
+        fill="x",
+        expand=True,
+        padx=3
+    )
+
+    return button
+
+
+add_button = create_button("Add Car", add_car, GREEN, BACKGROUND)
+update_button = create_button("Update Car", update_car)
+delete_button = create_button("Delete Car", delete_car, "#743A32")
+list_button = create_button("List Cars", refresh_cars)
+clear_button = create_button("Clear", clear_fields)
+exit_button = create_button("Exit", exit_program)
+
+
+# Inventory heading
+inventory_header = tk.Frame(window, bg=BACKGROUND)
+inventory_header.pack(fill="x", padx=25, pady=(15, 5))
+
+tk.Label(
+    inventory_header,
+    text="Vehicle Inventory",
+    font=("Arial", 14, "bold"),
+    bg=BACKGROUND,
+    fg=WHITE
+).pack(side="left")
+
+count_label = tk.Label(
+    inventory_header,
+    text="0 vehicles",
+    font=("Arial", 10),
+    bg=BACKGROUND,
+    fg=ORANGE
+)
+count_label.pack(side="right")
+
+
+# Inventory table
+table_frame = tk.Frame(window, bg=BACKGROUND)
+table_frame.pack(
+    fill="both",
+    expand=True,
+    padx=25,
+    pady=5
+)
+
+car_table = ttk.Treeview(
+    table_frame,
+    columns=("id", "model", "year", "condition"),
+    show="headings",
+    selectmode="browse"
+)
+
+car_table.heading("id", text="ID")
+car_table.heading("model", text="Car Model")
+car_table.heading("year", text="Year")
+car_table.heading("condition", text="Condition")
+
+car_table.column("id", width=60, anchor="center", stretch=False)
+car_table.column("model", width=350)
+car_table.column("year", width=100, anchor="center")
+car_table.column("condition", width=150, anchor="center")
+
+scrollbar = ttk.Scrollbar(
+    table_frame,
+    orient="vertical",
+    command=car_table.yview
+)
+
+car_table.configure(yscrollcommand=scrollbar.set)
+
 scrollbar.pack(side="right", fill="y")
-vehicle_tree.pack(side="left", fill="both", expand=True)
-# The table starts empty. Group members will connect their own display operation.
+car_table.pack(side="left", fill="both", expand=True)
 
-# 9. Start the GUI event loop.
+car_table.bind("<<TreeviewSelect>>", select_car)
+
+
+# Status section
+status_frame = tk.Frame(window, bg=PANEL)
+status_frame.pack(fill="x", padx=25, pady=(10, 15))
+
+status_label = tk.Label(
+    status_frame,
+    text="Ready",
+    fg=GREEN,
+    bg=PANEL,
+    font=("Arial", 10),
+    padx=10,
+    pady=8
+)
+status_label.pack(side="left")
+
+# Optional voice feedback control (no voice processing is implemented)
+voice_var = tk.BooleanVar(value=False)
+voice_checkbox = tk.Checkbutton(
+    status_frame,
+    text="Voice Feedback",
+    variable=voice_var,
+    bg=PANEL,
+    fg=WHITE,
+    selectcolor=BACKGROUND,
+    activebackground=PANEL,
+    activeforeground=WHITE
+)
+voice_checkbox.pack(side="right", padx=10)
+
 model_entry.focus_set()
-root.mainloop()
+
+# Preview the GUI when run directly
+if __name__ == "__main__":
+    window.mainloop()
