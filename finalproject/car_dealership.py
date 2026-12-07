@@ -4,6 +4,13 @@ from tkinter import ttk, messagebox
 import database
 import sqlite3
 
+# Import optional text-to-speech library
+try:
+    import pyttsx3
+    voice_available = True
+except ImportError:
+    voice_available = False
+
 db_connection = database.get_connection()
 
 # Colors
@@ -20,9 +27,14 @@ selected_car_id = None
 def show_status(message):
     status_label.config(text=message)
 
+# Display a status message and provide voice feedback
+def show_status(message):
+    status_label.config(text=message)
+    window.update_idletasks()
+    speak(message)
 
 # Display all cars in the table
-def list_cars():
+def list_cars(announce=True):
     for item in car_table.get_children():
         car_table.delete(item)
 
@@ -32,8 +44,9 @@ def list_cars():
         car_table.insert("", tk.END, values=car)
 
     count_label.config(text=f"{len(cars)} vehicles")
-    show_status(f"Displaying {len(cars)} vehicles.")
 
+    if announce:
+        show_status(f"Displaying {len(cars)} vehicles.")
 
 # Clear all input fields
 def clear_fields():
@@ -45,11 +58,20 @@ def clear_fields():
 
     selected_car_id = None
 
+# Read a message aloud if voice feedback is enabled
+def speak(message):
+    if voice_available and voice_on.get():
+        try:
+            engine = pyttsx3.init()
+            engine.say(message)
+            engine.runAndWait()
+        except Exception as error:
+            print(f"Voice feedback error: {error}")
+
     for item in car_table.selection():
         car_table.selection_remove(item)
 
     model_entry.focus_set()
-
 
 # Validate the user's input
 def get_car_info():
@@ -89,7 +111,7 @@ def add_car():
 
     if added_count > 0:
         clear_fields()
-        list_cars()
+        list_cars(announce=False)
         show_status(f"{model} was added successfully.")
 
 
@@ -220,8 +242,8 @@ def handle_callback_error(exc_type, exc_value, traceback):
 # Create the main window
 window = tk.Tk()
 window.title("Hot Boyz Dealership")
-window.geometry("1000x650")
-window.minsize(760, 580)
+window.geometry("1000x780")
+window.minsize(760, 650)
 window.configure(bg=BACKGROUND)
 
 window.protocol("WM_DELETE_WINDOW", exit_program)
@@ -440,9 +462,16 @@ car_table.pack(side="left", fill="both", expand=True)
 car_table.bind("<<TreeviewSelect>>", select_car)
 
 
+
 # Status section
 status_frame = tk.Frame(window, bg=PANEL)
-status_frame.pack(fill="x", padx=25, pady=(10, 15))
+status_frame.pack(
+    side="bottom",
+    fill="x",
+    padx=25,
+    pady=(10, 15),
+    before=table_frame
+)
 
 status_label = tk.Label(
     status_frame,
@@ -455,6 +484,7 @@ status_label = tk.Label(
 )
 status_label.pack(side="left")
 
+# SQLite database label
 tk.Label(
     status_frame,
     text="SQLite Database",
@@ -463,6 +493,24 @@ tk.Label(
     font=("Arial", 10),
     padx=10
 ).pack(side="right")
+
+# Optional voice feedback
+voice_on = tk.BooleanVar(value=voice_available)
+
+voice_checkbox = tk.Checkbutton(
+    status_frame,
+    text="Voice Feedback",
+    variable=voice_on,
+    bg=PANEL,
+    fg=WHITE,
+    selectcolor=BACKGROUND,
+    activebackground=PANEL,
+    activeforeground=GREEN,
+    font=("Arial", 10),
+    state="normal" if voice_available else "disabled"
+)
+voice_checkbox.pack(side="right", padx=10)
+
 
 
 # Display inventory when the application starts
