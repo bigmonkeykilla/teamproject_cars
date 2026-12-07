@@ -1,5 +1,6 @@
 #gitignore file for Python projects
 
+__pycache__
 __pycache__/
 *.pyc
 .venv/
