@@ -22,11 +22,6 @@ ORANGE = "#FF9C25"
 
 selected_car_id = None
 
-
-# Display a status message
-def show_status(message):
-    status_label.config(text=message)
-
 # Display a status message and provide voice feedback
 def show_status(message):
     status_label.config(text=message)
